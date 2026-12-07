@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIBLEDEX – Biblia w 365 dni</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--fg:#17192b;--cd:#fff;--mu:#6b7090;--ac:#5b4bff;--ac2:#ff4f8b;--bd:#e3e5f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12131f;--fg:#eef0ff;--cd:#1c1e30;--mu:#9a9fc4;--bd:#2c2f4a}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 'Poppins',system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:14px 14px 100px}
+h2{margin:18px 0 8px;font-size:18px}.mu{color:var(--mu);font-size:13px}
+.logo{font-weight:800;font-size:30px;letter-spacing:2px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:9px}
+.box{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin:10px 0}
+.note{background:#fff4d6;color:#5a4300;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.nav{display:flex;align-items:center;justify-content:space-between;text-align:center;margin:10px 0}
+.nav button,.btn{border:1px solid var(--bd);background:var(--cd);color:var(--fg);border-radius:12px;padding:8px 14px;font:600 13px 'Poppins',sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.nav button:disabled{opacity:.3}
+.big{width:100%;border:0;border-radius:14px;padding:14px;font:800 17px 'Poppins',sans-serif;color:#fff;background:linear-gradient(90deg,var(--ac),var(--ac2));cursor:pointer;margin-top:8px}
+.big:disabled{opacity:.35;cursor:not-allowed}.big.sm{width:auto;padding:10px 22px;font-size:15px}
+.lnk{background:none;border:0;color:var(--ac);font:600 13px 'Poppins',sans-serif;cursor:pointer;text-decoration:underline;padding:4px}
+.pill{display:inline-block;color:#fff;font-weight:600;font-size:12px;padding:3px 12px;border-radius:20px}
+.rd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rd label{display:flex;gap:10px;align-items:center;font-weight:600;font-size:17px}.rd input{width:22px;height:22px;accent-color:var(--ac)}
+.ok{background:#dff7e9;color:#145a32;border-radius:12px;padding:10px;font-weight:600;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.cd{position:relative;aspect-ratio:3/4;border-radius:12px;border:2px solid rgba(0,0,0,.25);background:linear-gradient(170deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:22px 5px 26px;text-align:center;color:#fff;font-family:inherit;cursor:pointer;overflow:hidden;box-shadow:inset 0 -18px 30px rgba(0,0,0,.18)}
+.cd i{font-style:normal;font-size:36px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}.cd b{font-size:11px;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.cd .ic{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.35);font-size:12px;display:flex;align-items:center;justify-content:center}
+.cd .lv{position:absolute;top:6px;right:6px;font-size:10px;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.cd .stars{font-size:10px;color:#ffd75a;letter-spacing:1px;text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.cd .pg{position:absolute;left:5px;right:5px;bottom:5px;height:16px;border-radius:8px;background:rgba(0,0,0,.4);overflow:hidden;font-size:9px;font-weight:600;line-height:16px}.cd .pg em{position:absolute;inset:0 auto 0 0;background:#4ade80}.cd .pg u{position:relative;text-decoration:none}
+.chips button span{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--c)}
+.wk{display:flex;justify-content:space-between;gap:4px;margin-top:10px}.wk button{flex:1;border:0;background:none;color:var(--mu);font:600 11px 'Poppins',sans-serif;cursor:pointer;padding:0}.wk button span{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:3px auto 0;border-radius:50%;border:3px solid var(--bd);font-size:14px;color:var(--fg)}.wk .dn span{border-color:#f5b301;background:#f5b30133}.wk .cu span{background:var(--fg);color:var(--bg)}
+.cd.lk{background:linear-gradient(170deg,#4b4f6e,#2e3050);cursor:default;filter:saturate(.5)}.cd.lk i{color:#9a9fc4;opacity:.7}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chips button{border:1px solid var(--bd);background:var(--cd);color:var(--fg);border-radius:20px;padding:5px 12px;font:600 12px 'Poppins',sans-serif;cursor:pointer}.chips .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st div{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:10px;text-align:center}.st b{display:block;font-size:24px}
+.pr{border-left:8px solid var(--c);}.bd{display:flex;gap:12px;align-items:center}.bd i{font-style:normal;font-size:30px}.off{filter:grayscale(1);opacity:.45}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:8px 0;font:600 9.5px 'Poppins',sans-serif;cursor:pointer}nav button span{display:block;font-size:20px}nav .on{color:var(--ac)}
+.ov{position:fixed;inset:0;background:rgba(10,10,25,.6);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9}
+.dl{background:var(--cd);border-radius:20px;padding:20px;max-width:340px;width:100%;text-align:center;max-height:90vh;overflow:auto}.dl .row{display:flex;gap:10px;justify-content:center}
+.full{border:3px solid var(--c);border-radius:18px;padding:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,var(--cd)),var(--cd));margin-bottom:10px}.full i{font-style:normal;font-size:64px}.full h3{margin:4px 0}.full small{color:var(--mu)}
+.pop{animation:pop .7s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{0%{transform:scale(.3) rotateY(180deg);opacity:0}100%{transform:none;opacity:1}}
+input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--cd);color:var(--fg);font:inherit;margin:8px 0}
+.wl{min-height:100vh;display:flex;flex-direction:column;justify-content:center;text-align:center;max-width:420px;margin:auto;padding:20px}
+</style></head><body><div id="app"></div>
+<script>
+const START=new Date(2027,0,1),END=new Date(2027,11,31),N=365,KEY='bibledex_v1';
+const B={Rdz:'Genesis',Wj:'Exodus',Kpł:'Leviticus',Lb:'Numbers',Pwt:'Deuteronomy',Joz:'Joshua',Sdz:'Judges',Rt:'Ruth','1Sm':'1 Samuel','2Sm':'2 Samuel','1Krl':'1 Kings','2Krl':'2 Kings','1Krn':'1 Chronicles','2Krn':'2 Chronicles',Ezd:'Ezra',Ne:'Nehemiah',Tb:'Tobit',Jdt:'Judith',Est:'Esther','1Mch':'1 Maccabees','2Mch':'2 Maccabees',Hi:'Job',Ps:'Psalm',Prz:'Proverbs',Koh:'Ecclesiastes',Pnp:'Song of Solomon',Mdr:'Wisdom',Syr:'Sirach',Iz:'Isaiah',Jr:'Jeremiah',Lm:'Lamentations',Ba:'Baruch',Ez:'Ezekiel',Dn:'Daniel',Oz:'Hosea',Jl:'Joel',Am:'Amos',Ab:'Obadiah',Jon:'Jonah',Mi:'Micah',Na:'Nahum',Ha:'Habakkuk',So:'Zephaniah',Ag:'Haggai',Za:'Zechariah',Ml:'Malachi',Mt:'Matthew',Mk:'Mark',Łk:'Luke',J:'John',Dz:'Acts',Rz:'Romans','1Kor':'1 Corinthians','2Kor':'2 Corinthians',Ga:'Galatians',Ef:'Ephesians',Flp:'Philippians',Kol:'Colossians','1Tes':'1 Thessalonians','2Tes':'2 Thessalonians','1Tm':'1 Timothy','2Tm':'2 Timothy',Tt:'Titus',Flm:'Philemon',Hbr:'Hebrews',Jk:'James','1P':'1 Peter','2P':'2 Peter','1J':'1 John','2J':'2 John','3J':'3 John',Jud:'Jude',Ap:'Revelation'};
+// [pierwszy dzień, nazwa, kolor, 1 = przystanek mesjański]. Kolejność i dni wg planu z PDF (Ascension).
+const P=[[1,'Wczesny świat','#3b9be0'],[6,'Patriarchowie','#f08a24'],[27,'Egipt i Wyjście','#2fa56f'],[52,'Wędrówka po pustyni','#c9a227'],[81,'Podbój i Sędziowie','#e0524d'],[99,'Przystanek mesjański (Ewangelia wg Jana)','#8a63d2',1],[106,'Królestwo','#c0398b'],[154,'Przystanek mesjański (Ewangelia wg Marka)','#8a63d2',1],[162,'Królestwo podzielone','#1f9d9a'],[184,'Wygnanie','#667a96'],[258,'Przystanek mesjański (Ewangelia wg Mateusza)','#8a63d2',1],[267,'Powrót','#6fa82f'],[282,'Bunt Machabeuszy','#a8591a'],[313,'Spełnienie mesjańskie','#d99a00'],[322,'Kościół','#d6456b']];
+const DAYS=`Rdz 1-2|Ps 19
+Rdz 3-4|Ps 104
+Rdz 5-6|Ps 136
+Rdz 7-9|Ps 1
+Rdz 10-11|Ps 2
+Rdz 12-13|Hi 1-2|Prz 1:1-7
+Rdz 14-15|Hi 3-4|Prz 1:8-19
+Rdz 16-17|Hi 5-6|Prz 1:20-33
+Rdz 18-19|Hi 7-8|Prz 2:1-5
+Rdz 20-21|Hi 9-10|Prz 2:6-8
+Rdz 22-23|Hi 11-12|Prz 2:9-15
+Rdz 24|Hi 13-14|Prz 2:16-19
+Rdz 25-26|Hi 15-16|Prz 2:20-22
+Rdz 27-28|Hi 17-18|Prz 3:1-4
+Rdz 29-30|Hi 19-20|Prz 3:5-8
+Rdz 31-32|Hi 21-22|Prz 3:9-12
+Rdz 33-34|Hi 23-24|Prz 3:13-18
+Rdz 35-36|Hi 25-26|Prz 3:19-24
+Rdz 37|Hi 27-28|Prz 3:25-27
+Rdz 38|Hi 29-30|Prz 3:28-32
+Rdz 39-40|Hi 31-32|Prz 3:33-35
+Rdz 41-42|Hi 33-34|Prz 4:1-9
+Rdz 43-44|Hi 35-36|Prz 4:10-19
+Rdz 45-46|Hi 37-38|Prz 4:20-27
+Rdz 47-48|Hi 39-40|Ps 16
+Rdz 49-50|Hi 41-42|Ps 17
+Wj 1-2|Kpł 1|Ps 44
+Wj 3|Kpł 2-3|Ps 45
+Wj 4-5|Kpł 4|Ps 46
+Wj 6-7|Kpł 5|Ps 47
+Wj 8|Kpł 6|Ps 48
+Wj 9|Kpł 7|Ps 49
+Wj 10-11|Kpł 8|Ps 50
+Wj 12|Kpł 9|Ps 114
+Wj 13-14|Kpł 10|Ps 53
+Wj 15-16|Kpł 11|Ps 71
+Wj 17-18|Kpł 12|Ps 73
+Wj 19-20|Kpł 13|Ps 74
+Wj 21|Kpł 14|Ps 75
+Wj 22|Kpł 15|Ps 76
+Wj 23|Kpł 16|Ps 77
+Wj 24|Kpł 17-18|Ps 78
+Wj 25-26|Kpł 19|Ps 79
+Wj 27-28|Kpł 20|Ps 119:1-88
+Wj 29|Kpł 21|Ps 119:89-176
+Wj 30-31|Kpł 22|Ps 115
+Wj 32|Kpł 23|Ps 80
+Wj 33-34|Kpł 24|Ps 81
+Wj 35-36|Kpł 25|Ps 82
+Wj 37-38|Kpł 26|Ps 83
+Wj 39-40|Kpł 27|Ps 84
+Lb 1|Pwt 1|Ps 85
+Lb 2|Pwt 2|Ps 87
+Lb 3|Pwt 3|Ps 88
+Lb 4|Pwt 4|Ps 89
+Lb 5|Pwt 5|Ps 90
+Lb 6|Pwt 6|Ps 91
+Lb 7|Pwt 7|Ps 92
+Lb 8-9|Pwt 8|Ps 93
+Lb 10|Pwt 9|Ps 10
+Lb 11|Pwt 10|Ps 33
+Lb 12-13|Pwt 11|Ps 94
+Lb 14|Pwt 12|Ps 95
+Lb 15|Pwt 13-14|Ps 96
+Lb 16|Pwt 15-16|Ps 97
+Lb 17|Pwt 17-18|Ps 98
+Lb 18|Pwt 19-20|Ps 99
+Lb 19-20|Pwt 21|Ps 100
+Lb 21|Pwt 22|Ps 102
+Lb 22|Pwt 23|Ps 105
+Lb 23|Pwt 24-25|Ps 106
+Lb 24-25|Pwt 26|Ps 107
+Lb 26|Pwt 27|Ps 111
+Lb 27-28|Pwt 28|Ps 112
+Lb 29-30|Pwt 29|Ps 113
+Lb 31|Pwt 30|Ps 116
+Lb 32|Pwt 31|Ps 117
+Lb 33|Pwt 32|Ps 118
+Lb 34|Pwt 33|Ps 120
+Lb 35-36|Pwt 34|Ps 121
+Joz 1-4|Ps 123
+Joz 5-7|Ps 125
+Joz 8-9|Ps 126
+Joz 10-11|Ps 128
+Joz 12-14|Ps 129
+Joz 15-18|Ps 130
+Joz 19-21|Ps 131
+Joz 22-24|Ps 132
+Sdz 1-3|Rt 1|Ps 133
+Sdz 4-5|Rt 2|Ps 134
+Sdz 6-8|Rt 3|Ps 135
+Sdz 9-11|Rt 4|Ps 137
+Sdz 12-15|Ps 146
+Sdz 16-18|Ps 147
+Sdz 19-21|Ps 148
+1Sm 1-2|Ps 149
+1Sm 3-5|Ps 150
+1Sm 6-8|Ps 86
+J 1-3|Prz 5:1-6
+J 4-6|Prz 5:7-14
+J 7-9|Prz 5:15-23
+J 10-12|Prz 6:1-11
+J 13-15|Prz 6:12-19
+J 16-18|Prz 6:20-24
+J 19-21|Prz 6:25-35
+1Sm 9-10|Ps 50
+1Sm 11-12|Ps 55
+1Sm 13-14|Ps 58
+1Sm 15-16|Ps 61
+1Sm 17|Ps 12
+1Sm 18-19|Ps 59
+1Sm 20|Ps 142
+1Sm 21-22|Ps 52
+1Sm 23|Ps 54
+1Sm 24|Ps 57
+1Sm 25|Ps 63
+1Sm 26|Ps 56
+1Sm 27-28|Ps 34
+1Sm 29-31|Ps 18
+2Sm 1|1Krn 1|Ps 13
+2Sm 2|1Krn 2|Ps 24
+2Sm 3|1Krn 3-4|Ps 25
+2Sm 4|1Krn 5-6|Ps 26
+2Sm 5|1Krn 7-8|Ps 27
+2Sm 6-7|1Krn 9|Ps 89
+2Sm 8|1Krn 10-11|Ps 60
+2Sm 9|1Krn 12|Ps 28
+2Sm 10|1Krn 13|Ps 31
+2Sm 11|1Krn 14-15|Ps 32
+2Sm 12|1Krn 16|Ps 51
+2Sm 13|1Krn 17|Ps 35
+2Sm 14|1Krn 18|Ps 14
+2Sm 15|1Krn 19-20|Ps 3
+2Sm 16|1Krn 21|Ps 15
+2Sm 17|1Krn 22|Ps 36
+2Sm 18|1Krn 23|Ps 37
+2Sm 19|1Krn 24|Ps 38
+2Sm 20|1Krn 25|Ps 39
+2Sm 21|1Krn 26|Ps 40
+2Sm 22|1Krn 27|Ps 41
+2Sm 23|1Krn 28|Ps 42
+2Sm 24|1Krn 29|Ps 30
+1Krl 1|2Krn 1|Ps 43
+1Krl 2|2Krn 2-3|Ps 62
+1Krl 3|2Krn 4-5|Ps 64
+1Krl 4|2Krn 6|Ps 65
+1Krl 5|2Krn 7-8|Ps 66
+1Krl 6|2Krn 9|Ps 4
+1Krl 7|Koh 1-2|Ps 5
+1Krl 8|Koh 3-5|Ps 6
+1Krl 9|Koh 6-7|Ps 7
+1Krl 10|Koh 8-9|Ps 8
+1Krl 11|Koh 10-12|Ps 9
+Mk 1-2|Ps 11
+Mk 3-4|Ps 20
+Mk 5-6|Ps 21
+Mk 7-8|Ps 23
+Mk 9-10|Ps 29
+Mk 11-12|Ps 67
+Mk 13-14|Ps 68
+Mk 15-16|Ps 22
+1Krl 12|2Krn 10-11|Pnp 1
+1Krl 13|2Krn 12-13|Pnp 2
+1Krl 14|2Krn 14-15|Pnp 3
+1Krl 15-16|2Krn 16-17|Pnp 4
+1Krl 17-18|2Krn 18-19|Pnp 5
+1Krl 19-20|2Krn 20|Pnp 6
+1Krl 21|2Krn 21-22|Pnp 7
+1Krl 22|2Krn 23|Pnp 8
+2Krl 1|2Krn 24|Ps 69
+2Krl 2|2Krn 25|Ps 70
+2Krl 3|2Krn 26-27|Ps 72
+2Krl 4|2Krn 28|Ps 127
+2Krl 5|Oz 1-3|Ps 101
+2Krl 6-7|Oz 4-7|Ps 103
+2Krl 8|Oz 8-10|Ps 108
+2Krl 9|Oz 11-14|Ps 109
+2Krl 10|Am 1-3|Ps 110
+2Krl 11-12|Am 4-6|Ps 122
+2Krl 13-14|Am 7-9|Ps 124
+2Krl 15|Jon 1-4|Ps 138
+2Krl 16|Mi 1-4|Ps 139
+2Krl 17|Mi 5-7|Ps 140
+2Krl 18|2Krn 29|Ps 141
+2Krl 19|2Krn 30|Ps 143
+2Krl 20|2Krn 31|Ps 144
+2Krl 21|2Krn 32|Ps 145
+2Krl 22|2Krn 33|Prz 7
+2Krl 23|2Krn 34|Prz 8:1-21
+2Krl 24|2Krn 35|Prz 8:22-36
+2Krl 25|2Krn 36|Prz 9:1-6
+Iz 1-2|Tb 1-2|Prz 9:7-12
+Iz 3-4|Tb 3-4|Prz 9:13-18
+Iz 5-6|Tb 5-6|Prz 10:1-4
+Iz 7-8|Tb 7-9|Prz 10:5-8
+Iz 9-10|Tb 10-12|Prz 10:9-12
+Iz 11-13|Tb 13-14|Prz 10:13-16
+Iz 14-15|Jl 1-2|Prz 10:17-20
+Iz 16-17|Jl 3|Prz 10:21-24
+Iz 18-20|Na 1-2|Prz 10:25-28
+Iz 21-22|Na 3|Prz 10:29-32
+Iz 23-24|Ha 1-2|Prz 11:1-4
+Iz 25-27|Ha 3|Prz 11:5-8
+Iz 28-29|So 1-2|Prz 11:9-12
+Iz 30-31|So 3|Prz 11:13-16
+Iz 32-33|Ba 1-2|Prz 11:17-20
+Iz 34-36|Ba 3-4|Prz 11:21-24
+Iz 37-38|Ba 5-6|Prz 11:25-28
+Iz 39-40|Ez 1|Prz 11:29-31
+Iz 41-42|Ez 2-3|Prz 12:1-4
+Iz 43-44|Ez 4-5|Prz 12:5-8
+Iz 45-46|Ez 6-7|Prz 12:9-12
+Iz 47-48|Ez 8-9|Prz 12:13-16
+Iz 49-50|Ez 10-11|Prz 12:17-20
+Iz 51-52|Ez 12-13|Prz 12:21-24
+Iz 53-54|Ez 14-15|Prz 12:25-28
+Iz 55-56|Ez 16|Prz 13:1-4
+Iz 57-58|Ez 17-18|Prz 13:5-8
+Iz 59-60|Ez 19|Prz 13:9-12
+Iz 61-62|Ez 20|Prz 13:13-16
+Iz 63-64|Ez 21-22|Prz 13:17-20
+Iz 65|Ez 23-24|Prz 13:21-25
+Iz 66|Ez 25-26|Prz 14:1-4
+Jr 1|Ez 27|Prz 14:5-8
+Jr 2|Ez 28|Prz 14:9-12
+Jr 3|Ez 29-30|Prz 14:13-16
+Jr 4|Ez 31-32|Prz 14:17-20
+Jr 5|Ez 33|Prz 14:21-24
+Jr 6|Ez 34-35|Prz 14:25-28
+Jr 7|Ez 36|Prz 14:29-32
+Jr 8|Ez 37-38|Prz 14:33-35
+Jr 9|Ez 39|Prz 15:1-4
+Jr 10-11|Ez 40|Prz 15:5-8
+Jr 12-13|Ez 41-42|Prz 15:9-12
+Jr 14-15|Ez 43-44|Prz 15:13-16
+Jr 16-17|Ez 45-46|Prz 15:17-20
+Jr 18-19|Ez 47-48|Prz 15:21-24
+Jr 20-21|Dn 1-2|Prz 15:25-28
+Jr 22|Dn 3|Prz 15:29-33
+Jr 23|Dn 4-5|Prz 16:1-4
+Jr 24-25|Dn 6-7|Prz 16:5-8
+Jr 26-27|Dn 8-9|Prz 16:9-12
+Jr 28-29|Dn 10-11|Prz 16:13-16
+Jr 30|Dn 12-13|Prz 16:17-20
+Jr 31|Dn 14|Prz 16:21-24
+Jr 32|Jdt 1-2|Prz 16:25-28
+Jr 33-34|Jdt 3-5|Prz 16:29-33
+Jr 35-36|Jdt 6-7|Prz 17:1-4
+Jr 37-38|Jdt 8-9|Prz 17:5-8
+Jr 39-40|Jdt 10-11|Prz 17:9-12
+Jr 41-42|Jdt 12-14|Prz 17:13-16
+Jr 43-44|Jdt 15-16|Prz 17:17-20
+Jr 45-46|Lm 1|Prz 17:21-24
+Jr 47-48|Lm 2|Prz 18:1-4
+Jr 49-50|Lm 3|Prz 18:5-8
+Jr 51|Lm 4-5|Prz 18:9-12
+Jr 52|Ab 1|Prz 18:13-16
+Mt 1-4|Prz 18:17-20
+Mt 5-7|Prz 18:21-24
+Mt 8-10|Prz 19:1-4
+Mt 11-13|Prz 19:5-8
+Mt 14-17|Prz 19:9-12
+Mt 18-21|Prz 19:13-16
+Mt 22-24|Prz 19:17-20
+Mt 25-26|Prz 19:21-24
+Mt 27-28|Prz 19:25-29
+Ezd 1-2|Ag 1-2|Prz 20:1-3
+Ezd 3-4|Za 1-3|Prz 20:4-7
+Ezd 5-6|Za 4-6|Prz 20:8-11
+Ezd 7-8|Za 7-8|Prz 20:12-15
+Ezd 9-10|Za 9-11|Prz 20:16-19
+Ne 1-2|Za 12-13|Prz 20:20-22
+Ne 3|Za 14|Prz 20:23-26
+Ne 4-5|Est 1-2|Prz 20:27-30
+Ne 6-7|Est 3,13|Prz 21:1-4
+Ne 8|Est 4,14|Prz 21:5-8
+Ne 9|Est 15,6-7|Prz 21:9-12
+Ne 10|Est 8,16|Prz 21:13-16
+Ne 11|Est 9-11|Prz 21:17-20
+Ne 12|Est 10-12|Prz 21:21-24
+Ne 13|Ml 1-4|Prz 21:25-28
+1Mch 1|Syr 1-3|Prz 21:29-31
+1Mch 2|Syr 4-6|Prz 22:1-4
+1Mch 3|Syr 7-9|Prz 22:5-8
+1Mch 4|Syr 10-12|Prz 22:9-12
+1Mch 5|Syr 13-15|Prz 22:13-16
+1Mch 6|Syr 16-18|Prz 22:17-21
+1Mch 7|Syr 19-21|Prz 22:22-25
+1Mch 8|Syr 22-23|Prz 22:26-29
+1Mch 9|Syr 24-25|Prz 23:1-4
+1Mch 10|Syr 26-27|Prz 23:5-8
+1Mch 11|Syr 28-29|Prz 23:9-12
+1Mch 12|Syr 30-31|Prz 23:13-16
+1Mch 13|Syr 32-33|Prz 23:17-21
+1Mch 14|Syr 34-35|Prz 23:22-25
+1Mch 15|Syr 36-37|Prz 23:26-28
+1Mch 16|Syr 38-39|Prz 23:29-35
+2Mch 1|Syr 40-41|Prz 24:1-7
+2Mch 2|Syr 42-44|Prz 24:8-9
+2Mch 3|Syr 45-46|Prz 24:10-12
+2Mch 4|Syr 47-49|Prz 24:13-16
+2Mch 5|Syr 50-51|Prz 24:17-20
+2Mch 6|Mdr 1-2|Prz 24:21-26
+2Mch 7|Mdr 3-4|Prz 24:27-29
+2Mch 8|Mdr 5-6|Prz 24:30-34
+2Mch 9|Mdr 7-8|Prz 25:1-3
+2Mch 10|Mdr 9-10|Prz 25:4-7
+2Mch 11|Mdr 11-12|Prz 25:8-10
+2Mch 12|Mdr 13-14|Prz 25:11-14
+2Mch 13|Mdr 15-16|Prz 25:15-17
+2Mch 14|Mdr 17-18|Prz 25:18-20
+2Mch 15|Mdr 19|Prz 25:21-23
+Łk 1-2|Prz 25:24-26
+Łk 3-5|Prz 25:27-28
+Łk 6-8|Prz 26:1-3
+Łk 9-10|Prz 26:4-6
+Łk 11-12|Prz 26:7-9
+Łk 13-16|Prz 26:10-12
+Łk 17-19|Prz 26:13-16
+Łk 20-22:38|Prz 26:17-19
+Łk 22:39-24|Prz 26:20-23
+Dz 1|Rz 1|Prz 26:24-26
+Dz 2|Rz 2-3|Prz 26:27-28
+Dz 3|Rz 4-5|Prz 27:1-3
+Dz 4|Rz 6-7|Prz 27:4-6
+Dz 5|Rz 8|Prz 27:7-9
+Dz 6|Rz 9-10|Prz 27:10-12
+Dz 7|Rz 11-12|Prz 27:13-14
+Dz 8|Rz 13-14|Prz 27:15-17
+Dz 9|Rz 15-16|Prz 27:18-20
+Dz 10|1Kor 1-2|Prz 27:21-22
+Dz 11|1Kor 3-4|Prz 27:23-27
+Dz 12|1Kor 5-6|Prz 28:1-3
+Dz 13|1Kor 7-8|Prz 28:4-6
+Dz 14|1Kor 9-10|Prz 28:7-9
+Dz 15|1Kor 11-12|Prz 28:10-12
+Dz 16|1Kor 13-14|Prz 28:13-15
+Dz 17|1Kor 15|Prz 28:16-18
+Dz 18|1Kor 16|Prz 28:19-21
+Dz 19|2Kor 1-2|Prz 28:22-24
+Dz 20|2Kor 3-5|Prz 28:25-28
+Dz 21|2Kor 6-8|Prz 29:1-4
+Dz 22|2Kor 9-11|Prz 29:5-7
+Dz 23|2Kor 12-13|Prz 29:8-11
+Dz 24|Ga 1-3|Prz 29:12-14
+Dz 25|Ga 4-6|Prz 29:15-17
+Dz 26|Ef 1-3|Prz 29:18-21
+Dz 27|Ef 4-6|Prz 29:22-24
+Dz 28|Flp 1-2|Prz 29:25-27
+Jk 1-2|Flp 3-4|Prz 30:1-6
+Jk 3-5|Kol 1-2|Prz 30:7-9
+1P 1-2|Kol 3-4|Prz 30:10-14
+1P 3-5|1Tes 1-3|Prz 30:15-16
+2P 1-3|1Tes 4-5|Prz 30:17-19
+1J 1-3|2Tes 1-3|Prz 30:20-23
+1J 4-5|1Tm 1-3|Prz 30:24-28
+2J,3J|1Tm 4-6|Prz 30:29-33
+Jud|2Tm 1-2|Prz 31:1-7
+Ap 1-3|2Tm 3-4|Prz 31:8-9
+Ap 4-7|Tt 1-3|Prz 31:10-15
+Ap 8-11|Flm|Prz 31:16-18
+Ap 12-14|Hbr 1-4|Prz 31:19-22
+Ap 15-17|Hbr 5-8|Prz 31:23-25
+Ap 18-20|Hbr 9-10|Prz 31:26-29
+Ap 21-22|Hbr 11-13|Prz 31:30-31`.split('\n').map(r=>r.split('|'));
+// Karty „kuratorskie” (własne krótkie opisy). Pozostałe dni dostają kartę fragmentu.
+const CAT={P:['POSTACIE','🧑'],K:['KSIĘGI','📖'],M:['MIEJSCA','⛰️'],W:['WYDARZENIA','⚡'],S:['SYMBOLE','✦']};
+const CARDS=[[1,'W','🌅','Stworzenie świata','Bóg w sześć dni porządkuje chaos, a siódmego dnia odpoczywa.','Rdz 1–2'],[2,'P','🍎','Adam i Ewa','Pierwsza para ludzi; ich wybór wprowadza w świat grzech, ale Bóg nie zostawia ich samych.','Rdz 3'],[3,'M','🚢','Arka Noego','Ogromna łódź, w której ocalały rodzina Noego i zwierzęta.','Rdz 6'],[4,'S','🌈','Tęcza','Znak przymierza: Bóg obiecuje, że potop się nie powtórzy.','Rdz 9'],[5,'W','🗼','Wieża Babel','Ludzie chcą zbudować wieżę do nieba, a Bóg miesza ich języki.','Rdz 11'],[6,'P','⭐','Abraham','Wyrusza w nieznane, bo zaufał Bożemu wezwaniu i obietnicy.','Rdz 12'],[7,'W','🤝','Przymierze z Abrahamem','Bóg obiecuje potomstwo liczne jak gwiazdy na niebie.','Rdz 15'],[9,'M','🔥','Sodoma i Gomora','Miasta zniszczone z powodu swojej niegodziwości; Lot zostaje ocalony.','Rdz 19'],[11,'P','🐏','Izaak','Syn obietnicy; Bóg w ostatniej chwili zatrzymuje ofiarę na górze Moria.','Rdz 22'],[14,'S','🪜','Drabina Jakuba','Sen o drabinie łączącej niebo z ziemią w Betel.','Rdz 28'],[19,'P','🧥','Józef','Sprzedany przez braci, w Egipcie zostaje zarządcą kraju.','Rdz 37'],[27,'P','🧺','Mojżesz','Ocalony z Nilu w koszyku, wychowany na dworze faraona.','Wj 2'],[28,'S','🌿','Krzew gorejący','Płonie, a się nie spala; z niego Bóg wzywa Mojżesza.','Wj 3'],[31,'W','🐸','Plagi egipskie','Seria znaków, które mają skłonić faraona do uwolnienia Izraela.','Wj 8'],[34,'W','🍞','Pascha','Wieczerza przed wyjściem z Egiptu; krew baranka chroni domy Izraelitów.','Wj 12'],[35,'W','🌊','Przejście przez Morze Czerwone','Wody się rozstępują i Izrael przechodzi suchą stopą.','Wj 14'],[36,'S','🫓','Manna','Chleb z nieba, który Bóg daje Izraelitom na pustyni.','Wj 16'],[38,'M','⛰️','Synaj','Góra, na której Izrael otrzymuje Dziesięcioro Przykazań.','Wj 19–20'],[47,'W','🐂','Złoty cielec','Gdy Mojżesz jest na górze, lud odlewa sobie bożka.','Wj 32'],[51,'M','⛺','Przybytek','Namiot spotkania, w którym zamieszkuje chwała Pana.','Wj 40'],[80,'M','🏔️','Góra Nebo','Stąd Mojżesz ogląda Ziemię Obiecaną, do której nie wejdzie.','Pwt 34'],[81,'P','🗡️','Jozue','Następca Mojżesza, który wprowadza lud do Ziemi Obiecanej.','Joz 1'],[82,'M','🎺','Jerycho','Mury miasta upadają po obejściach z dźwiękiem trąb.','Joz 6'],[89,'P','🌾','Rut','Moabitka, która zostaje przy Noemi i staje się prababką Dawida.','Rt 1'],[91,'P','🏺','Gedeon','Z trzystoma ludźmi pokonuje wielką armię Madianitów.','Sdz 6–7'],[94,'P','💪','Samson','Sędzia o niezwykłej sile, związanej z jego ślubem nazireatu.','Sdz 16'],[97,'P','👂','Samuel','Chłopiec, który nocą słyszy wołanie Pana.','1 Sm 3'],[99,'S','💡','Słowo','Prolog Ewangelii Jana: Słowo stało się ciałem i zamieszkało między nami.','J 1'],[106,'P','👑','Saul','Pierwszy król Izraela, namaszczony przez Samuela.','1 Sm 9–10'],[110,'W','🪨','Dawid i Goliat','Młody pasterz z procą pokonuje filistyńskiego wojownika.','1 Sm 17'],[124,'M','🏰','Jerozolima','Dawid zdobywa miasto i czyni z niego swoją stolicę.','2 Sm 5'],[125,'S','📦','Arka Przymierza','Święta skrzynia z tablicami Prawa; Dawid sprowadza ją do Jerozolimy.','2 Sm 6'],[145,'P','⚖️','Salomon','Król, który prosi Boga o mądre serce.','1 Krl 3'],[148,'M','🏛️','Świątynia Salomona','Pierwsza świątynia w Jerozolimie, miejsce obecności Pana.','1 Krl 6'],[166,'P','🔥','Eliasz','Prorok, który na górze Karmel wzywa ogień z nieba.','1 Krl 18'],[181,'P','🐋','Jonasz','Prorok połknięty przez wielką rybę, który w końcu głosi Niniwie nawrócenie.','Jon 1–4'],[192,'P','🐟','Tobiasz','Bohater księgi deuterokanonicznej, który wędruje z aniołem Rafałem.','Tb 1'],[209,'W','🎡','Wizja nad rzeką Kebar','Ezechiel widzi chwałę Pana na niezwykłym wozie.','Ez 1'],[216,'S','🕯️','Sługa Cierpiący','Pieśń o Słudze, którą chrześcijanie czytają jako zapowiedź Jezusa.','Iz 53'],[224,'P','🌱','Jeremiasz','Prorok powołany w młodości, który głosi Boże słowo mimo sprzeciwu.','Jr 1'],[238,'P','🦁','Daniel','Młody Żyd na babilońskim dworze, wierny Bogu mimo presji.','Dn 1–2'],[239,'W','🔥','Piec ognisty','Trzej młodzieńcy wierni Bogu przeżywają w rozpalonym piecu.','Dn 3'],[241,'W','🦁','Daniel w jaskini lwów','Daniel zostaje ocalony wśród lwów za swoją wierność.','Dn 6'],[249,'P','🗡️','Judyta','Odważna wdowa, która ratuje swoje miasto przed oblężeniem.','Jdt 8–9'],[258,'W','⭐','Narodzenie Jezusa','Betlejem, żłóbek i gwiazda: Bóg rodzi się jako człowiek.','Mt 1–2'],[259,'W','⛰️','Kazanie na Górze','Jezus naucza o błogosławieństwach i nowym sposobie życia.','Mt 5–7'],[265,'W','🍷','Ostatnia Wieczerza','Jezus ustanawia Eucharystię w noc przed męką.','Mt 26'],[266,'W','🌅','Zmartwychwstanie','Pusty grób i wieść: Jezus żyje!','Mt 28'],[272,'P','🧱','Nehemiasz','Odbudowuje mury Jerozolimy po powrocie z wygnania.','Ne 1–2'],[274,'P','👸','Estera','Żydówka, która zostaje królową Persji i ratuje swój lud.','Est 2'],[284,'P','⚔️','Juda Machabeusz','Przywódca powstania przeciw prześladowcom wiary.','1 Mch 3'],[313,'W','👼','Zwiastowanie','Anioł Gabriel zapowiada Maryi narodzenie Syna Bożego.','Łk 1'],[321,'M','🛤️','Emaus','Dwaj uczniowie poznają Zmartwychwstałego przy łamaniu chleba.','Łk 24'],[322,'W','☁️','Wniebowstąpienie','Jezus wraca do Ojca i obiecuje uczniom Ducha Świętego.','Dz 1'],[323,'W','🕊️','Zesłanie Ducha Świętego','Języki ognia nad uczniami i początek Kościoła.','Dz 2'],[330,'P','⚡','Paweł','Prześladowca chrześcijan, który po spotkaniu Jezusa staje się apostołem.','Dz 9'],[360,'S','🐑','Baranek','Obraz Chrystusa w Apokalipsie: Baranek zabity, ale żywy.','Ap 5'],[365,'M','🏙️','Nowa Jerozolima','Wizja nowego nieba i nowej ziemi, gdzie Bóg ociera każdą łzę.','Ap 21']];
+const CM={};CARDS.forEach(c=>CM[c[0]]={d:c[0],c:c[1],e:c[2],n:c[3],t:c[4],r:c[5]});
+const MSG=['Świetnie! Kolejna karta w kolekcji.','Słowo robi swoje, idziesz dalej!','Kolejny krok za Tobą. Do następnej karty!','Super, że jesteś. Tak trzymaj!','Biblia robi się coraz bardziej znajoma.'];
+// --- pomocnicze ---
+const pcs=s=>s.split(',').map(x=>x.trim());
+const pl=s=>pcs(s).map(p=>B[p.split(' ')[0]]?p.replace(/^(\d)/,'$1 '):p).join(', ').replace(/-/g,'–');
+const en=s=>pcs(s).map(p=>{const[a,...r]=p.split(' ');return B[a]?B[a]+(r.length?' '+r.join(' '):''):p}).join(',');
+const url=s=>'https://www.biblegateway.com/passage/?version=NABRE&search='+encodeURIComponent(en(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dstr=d=>new Date(2027,0,d).toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const per=d=>{let r=P[0];P.forEach(p=>{if(p[0]<=d)r=p});return r};
+const card=d=>CM[d]||{d,c:'K',e:'📖',n:pl(DAYS[d-1][0]),t:'Fragmenty dnia '+d+': '+DAYS[d-1].map(pl).join(' · ')+'.',r:pl(DAYS[d-1][0])};
+let S={nick:'',welcomed:0,done:{},chk:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t0=new Date(),today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+const diff=Math.round((today-START)/864e5),before=diff<0,cur=Math.min(N,Math.max(1,diff+1));
+const left=before?N:Math.max(0,Math.round((END-today)/864e5));
+let tab='t',vd=cur,flt='*',modal=null,reveal=null;
+const dn=d=>!!S.done[d],cnt=()=>Object.keys(S.done).length;
+const allRead=d=>DAYS[d-1].every((_,i)=>S.chk[d+'-'+i]);
+const streak=()=>{let d=cur;if(!dn(d))d--;let s=0;while(d>=1&&dn(d)){s++;d--}return s};
+const rng=(a,b)=>{for(let i=a;i<=b;i++)if(!dn(i))return false;return true};
+const BG=[['🥾','Pierwszy krok','Pierwszy ukończony dzień',()=>cnt()>=1],['📅','Tydzień ze Słowem','7 ukończonych dni',()=>cnt()>=7],['🗓️','Miesiąc w Biblii','30 ukończonych dni',()=>cnt()>=30],['🌍','Początek historii','Ukończona Księga Rodzaju (dni 1–26)',()=>rng(1,26)],['🌊','Wędrowiec','Wyjście z Egiptu (dni 27–35)',()=>rng(27,35)],['🔥','Prorokiem być','Od Izajasza do Jeremiasza (dni 192–257)',()=>rng(192,257)],['✝️','Nowe Przymierze','Rozpoczęta Ewangelia wg Mateusza (dzień 258)',()=>dn(258)],['🏆','Do końca!','Wszystkie 365 dni',()=>cnt()>=N]];
+// --- widoki ---
+const CC={P:'#f2a33a',K:'#3d8bff',M:'#b98a54',W:'#ef5350',S:'#9b5de5'};
+const lab=(ps,i)=>i==ps.length-1?(ps[i].startsWith('Ps')?'Psalm':'Księga Przysłów'):i?'Drugie czytanie':'Pierwsze czytanie';
+const pcf=d=>dn(d)?100:Math.round(DAYS[d-1].filter((_,i)=>S.chk[d+'-'+i]).length/DAYS[d-1].length*100);
+const wk=d=>{const ws=d-((new Date(2027,0,d).getDay()+6)%7);let h='';for(let x=ws;x<ws+7;x++){if(x<1||x>N){h+='<button disabled></button>';continue}const t=new Date(2027,0,x);h+=`<button class="${dn(x)?'dn':''} ${x==d?'cu':''}" data-a="go" data-d="${x}">${'PWŚCPSN'[(t.getDay()+6)%7]}<span>${dn(x)?'🔥':t.getDate()}</span></button>`}return `<div class="wk">${h}</div>`};
+function tile(d){const c=card(d),n=DAYS[d-1].length,k=DAYS[d-1].filter((_,i)=>S.chk[d+'-'+i]).length,o=dn(d);return `<button class="cd ${o?'':'lk'}" ${o?`data-a="card" data-d="${d}"`:'disabled'} style="--c:${CC[c.c]}"><span class="ic">${CAT[c.c][1]}</span><span class="lv">Dz ${d}</span><i>${o?c.e:'?'}</i><b>${o?esc(c.n):'???'}</b><span class="stars">${'★'.repeat(o?n:k)+'☆'.repeat(o?0:n-k)}</span><span class="pg"><em style="width:${o?100:k/n*100}%"></em><u>${o?n:k}/${n}</u></span></button>`}
+function vToday(){const d=vd,ps=DAYS[d-1],p=per(d),o=dn(d),miss=[];for(let i=1;i<cur;i++)if(!dn(i))miss.push(i);
+return `<div class="logo">BIBLEDEX</div><div class="mu">Biblia. Czy już wszystkie masz?${S.nick?' · Cześć, '+esc(S.nick)+'!':''}</div>
+${before?`<div class="note">Wyzwanie rusza 1 stycznia 2027 (za ${-diff} dni). Możesz już oglądać plan i wszystko przetestować.</div>`:''}
+${cnt()==N?`<div class="ok">BIBLEDEX COMPLETED! Przeszedłeś przez całą historię zbawienia!</div>`:''}
+<div class="bar"><span style="width:${cnt()/N*100}%"></span></div>
+<div class="mu">Dzień ${cur} z ${N} · ukończone: ${cnt()} · do końca wyzwania: ${left} dni</div>
+${miss.length&&!before?`<div class="note">Spokojnie. Najważniejsze, że wracasz do Słowa. <button class="lnk" data-a="go" data-d="${miss[0]}">Nadrób dzień ${miss[0]}</button> (zaległe dni: ${miss.length})</div>`:''}
+<div class="nav"><button data-a="go" data-d="${d-1}" ${d<2?'disabled':''}>‹</button><div><b>Dzień ${d}</b><br><span class="mu">${dstr(d)}</span></div><button data-a="go" data-d="${d+1}" ${d>=N?'disabled':''}>›</button></div>
+${d!=cur?`<div style="text-align:center"><button class="lnk" data-a="go" data-d="${cur}">Wróć do dzisiaj</button></div>`:''}
+${wk(d)}<div style="display:flex;justify-content:space-between;font-weight:600;margin-top:10px"><span>Postęp dnia · 🔥 seria: ${streak()}</span><span style="color:#f5b301">${pcf(d)}%</span></div><div class="bar"><span style="width:${pcf(d)}%;background:#f5b301"></span></div><h2>${d==cur?'Twoja misja na dziś':'Misja dnia '+d}</h2><span class="pill" style="background:${p[2]}">${p[1]}</span>
+${ps.map((s,i)=>`<div class="box rd"><label><input type="checkbox" data-a="chk" data-k="${d}-${i}" ${S.chk[d+'-'+i]?'checked':''} ${o?'disabled':''}><span><small class="mu">${lab(ps,i)}</small><br>${pl(s)}</span></label><a class="btn" target="_blank" rel="noopener" href="${url(s)}">OTWÓRZ FRAGMENT</a></div>`).join('')}
+${o?`<div class="ok">✓ Dzień ukończony, karta odkryta!</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><div style="width:110px">${tile(d)}</div><button class="lnk" data-a="undo" data-d="${d}">Cofnij ukończenie</button></div>`:`<button class="big" data-a="fin" data-d="${d}" ${allRead(d)?'':'disabled'}>ZŁAPANE!</button><div class="mu" style="text-align:center">${allRead(d)?'Gotowe? Odkryj dzisiejszą kartę!':'Zaznacz wszystkie fragmenty jako przeczytane, aby odkryć kartę.'}</div>`}`}
+function vDex(){const tot={},fnd={};for(let d=1;d<=N;d++){const k=card(d).c;tot[k]=(tot[k]||0)+1;if(dn(d))fnd[k]=(fnd[k]||0)+1}
+const ds=[];for(let d=1;d<=N;d++)if(flt=='*'||card(d).c==flt)ds.push(d);
+return `<h2>MÓJ BIBLEDEX</h2><div class="mu">Odkryte karty: ${cnt()} / ${N}</div><div class="chips"><button class="${flt=='*'?'on':''}" data-a="flt" data-f="*">Wszystkie</button>${Object.keys(CAT).map(k=>`<button class="${flt==k?'on':''}" data-a="flt" data-f="${k}" title="${CAT[k][0]}" style="--c:${CC[k]}"><span>${CAT[k][1]}</span> ${fnd[k]||0}/${tot[k]||0}</button>`).join('')}</div><div class="grid">${ds.map(tile).join('')}</div>`}
+function vPath(){return `<h2>MOJA DROGA</h2><div class="mu">12 okresów historii zbawienia (Great Adventure Bible Timeline) oraz 3 przystanki mesjańskie (Ewangelie) z planu.</div>`+P.map((p,i)=>{const s=p[0],e=(P[i+1]?P[i+1][0]:N+1)-1,t=e-s+1;let c=0;for(let d=s;d<=e;d++)if(dn(d))c++;const here=cur>=s&&cur<=e;
+return `<div class="box pr" style="--c:${p[2]}"><b>${p[1]}</b> ${here?'📍 tu jesteś':''}${c==t?' ✓':''}<div class="mu">dni ${s}–${e} · ${c}/${t}</div><div class="bar"><span style="width:${c/t*100}%;background:${p[2]}"></span></div></div>`}).join('')}
+function vBadge(){return `<h2>ODZNAKI</h2><div class="st"><div><b>${cnt()}</b>przeczytane dni</div><div><b>${(cnt()/N*100).toFixed(1)}%</b>planu przeczytane</div><div><b>${streak()}</b>seria dni</div><div><b>${cnt()}</b>odkryte karty</div></div><h2>Osiągnięcia</h2>`+BG.map(b=>`<div class="box bd ${b[3]()?'':'off'}"><i>${b[0]}</i><div><b>${b[1]}</b><div class="mu">${b[2]}</div></div></div>`).join('')}
+function vSet(){return `<h2>USTAWIENIA</h2><div class="box"><b>Pseudonim</b><input type="text" id="nk2" maxlength="20" value="${esc(S.nick)}" placeholder="Twój pseudonim"></div><div class="box"><b>Dzień wyzwania</b><div class="mu">Dziś jest dzień ${cur} z ${N}.</div><button class="btn" data-a="go" data-d="${cur}" data-t="t">Przejdź do dzisiejszej misji</button></div><div class="box"><b>Resetuj postęp</b><div class="mu">Usuwa przeczytane dni i odkryte karty z tego urządzenia.</div><button class="btn" data-a="reset">Resetuj postęp</button></div><p class="mu">Postęp zapisuje się tylko w tej przeglądarce, na tym urządzeniu. Plan czytania: Ascension, „The Bible in a Year” (o. Mike Schmitz).</p>`}
+function ovl(){if(modal)return `<div class="ov"><div class="dl"><p>${modal.t}</p><div class="row"><button class="btn" data-a="no">Anuluj</button><button class="big sm" data-a="yes">Tak</button></div></div></div>`;
+if(reveal){const c=reveal.c;return `<div class="ov" data-a="x"><div class="dl"><div class="full pop" style="--c:${CC[c.c]}"><i>${c.e}</i><h3>${esc(c.n)}</h3><small>${CAT[c.c][0]} · dzień ${c.d} · ${esc(c.r)}</small><p>${esc(c.t)}</p></div>${reveal.msg?`<p class="mu">${reveal.msg}</p>`:''}${(reveal.nb||[]).map(b=>`<p>🏅 Nowa odznaka: <b>${b[1]}</b></p>`).join('')}${reveal.end?`<h2>BIBLEDEX COMPLETED!</h2><p>Przeszedłeś przez całą historię zbawienia!</p>`:''}<button class="big sm" data-a="x">${reveal.msg?'Super!':'Zamknij'}</button></div></div>`}return ''}
+function R(){const app=document.getElementById('app');
+if(!S.welcomed){app.innerHTML=`<div class="wl"><div class="logo" style="font-size:42px">BIBLEDEX</div><p class="mu">Biblia. Czy już wszystkie masz?</p><h2>365 dni. Jedna Biblia. Jedna wielka przygoda. Gotowy?</h2><input type="text" id="nk" maxlength="20" placeholder="Twój pseudonim (opcjonalnie)"><button class="big" data-a="start">Zaczynamy!</button></div>`;return}
+const V={t:vToday,b:vDex,p:vPath,o:vBadge,s:vSet}[tab]();
+app.innerHTML=`<main>${V}</main><nav>${[['t','📅','DZISIAJ'],['b','🃏','BIBLEDEX'],['p','🗺️','MOJA DROGA'],['o','🏅','ODZNAKI'],['s','⚙️','USTAWIENIA']].map(n=>`<button class="${tab==n[0]?'on':''}" data-a="tab" data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join('')}</nav>${ovl()}`}
+const ask=(t,f)=>{modal={t,f}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,d=+el.dataset.d;
+if(a=='tab'){tab=el.dataset.t;scrollTo(0,0)}
+else if(a=='go'){vd=d;if(el.dataset.t)tab=el.dataset.t}
+else if(a=='fin')ask(`Potwierdzasz, że przeczytałeś(-aś) wszystkie fragmenty z dnia ${d}?`,()=>{const had=BG.filter(b=>b[3]()).map(b=>b[1]);S.done[d]=1;save();reveal={c:card(d),msg:MSG[d%MSG.length],nb:BG.filter(b=>b[3]()&&!had.includes(b[1])),end:cnt()==N}});
+else if(a=='undo')ask(`Cofnąć ukończenie dnia ${d}? Karta znów będzie zakryta.`,()=>{delete S.done[d];save()});
+else if(a=='flt')flt=el.dataset.f;
+else if(a=='card')reveal={c:card(d)};
+else if(a=='x'){if(e.target.closest('.dl')&&!e.target.closest('button'))return;reveal=null}
+else if(a=='no')modal=null;
+else if(a=='yes'){const f=modal.f;modal=null;f()}
+else if(a=='start'){S.nick=(document.getElementById('nk').value||'').trim().slice(0,20);S.welcomed=1;save()}
+else if(a=='reset')ask('Na pewno usunąć cały postęp? Tego nie można cofnąć.',()=>{S={nick:S.nick,welcomed:1,done:{},chk:{}};save();vd=cur});
+R()});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a=='chk'){S.chk[t.dataset.k]=t.checked?1:0;save();R()}else if(t.id=='nk2'){S.nick=t.value.trim().slice(0,20);save();R()}});
+R();
+</script></body></html>
